@@ -9,6 +9,14 @@ generated:
 
 # Architecture
 
+## Repository location
+
+- Since 2026-12-11 this repo is a submodule of the `chirag127/oriz-apps` umbrella at `apps/oriz-design/`
+  (workspace path `C:/ws/repos/own/public/oriz-apps/apps/oriz-design`). Before that it sat at
+  `C:/ws/repos/own/public/oriz-design`.
+- Nothing in the build reads outside this folder. Kit tarballs are vendored in `vendor/`; new ones come from
+  `C:/ws/repos/own/public/oriz-kit/.tarballs/` (relative: `../../../oriz-kit/.tarballs/`).
+
 ## Routes
 
 - `/design/` home with all tools by group, `/design/privacy/`, and one page per tool:

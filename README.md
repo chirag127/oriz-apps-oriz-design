@@ -11,6 +11,9 @@ Free design tools that run in your browser, at [oriz.in/design](https://oriz.in/
 
 Images and colors stay on your device. MIT licensed.
 
+This repo is one app in the [oriz-apps](https://github.com/chirag127/oriz-apps) umbrella, at
+`apps/oriz-design/`. It builds on its own: kit packages are vendored in `vendor/`.
+
 ## Develop
 
 ```sh

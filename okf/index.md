@@ -7,5 +7,6 @@ license: "MIT"
 
 # Oriz Design knowledge
 
-- [Architecture](architecture.md): routes, base path, build output, shell and the tool registry.
+- [Architecture](architecture.md): repo location (oriz-apps umbrella), routes, base path, build output, shell
+  and the tool registry.
 - [Decisions](decisions.md): framework, libraries, no-AI defaults, migration from oriz-color and oriz-palette-ai.

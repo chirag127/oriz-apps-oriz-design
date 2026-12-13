@@ -5,6 +5,13 @@ Color, Accessibility, Typography, CSS effects, Brand and icons. Files and colors
 
 Read `okf/index.md` first. It links the architecture, the commands and the decisions.
 
+## Location
+
+- This repo (`chirag127/oriz-design`) is a Git submodule of the `chirag127/oriz-apps` umbrella, at
+  `apps/oriz-design/`. In the workspace that is `C:/ws/repos/own/public/oriz-apps/apps/oriz-design`.
+- Commit and push here first, then bump the pointer in `oriz-apps`.
+- The build uses no paths outside this folder. Kit packages are vendored in `vendor/`.
+
 ## Stack
 
 - Next.js 16.5.1 App Router, `output: 'export'`, `trailingSlash: true`, `basePath: '/design'`.
@@ -41,7 +48,9 @@ Run `pnpm build` before `pnpm check:budget` and `pnpm test:e2e`.
 - No AI is required for any tool. The brand kit AI assist is optional and uses `@chirag127/ai-settings`.
 - No ads on AI answer areas (`ads: false` on the brand kit tool).
 - Deploy only to `*.workers.dev`. Do not add `oriz.in` routes or DNS records here.
-- To update a kit package: copy the new tarball from `oriz-kit/.tarballs/` into `vendor/`, then `pnpm install`.
+- To update a kit package: copy the new tarball from `C:/ws/repos/own/public/oriz-kit/.tarballs/` (from this
+  folder: `../../../oriz-kit/.tarballs/`) into `vendor/`, update the `file:` path in `package.json`, then
+  `pnpm install`.
 
 ## Knowledge
 
