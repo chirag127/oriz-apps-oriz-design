@@ -9,7 +9,7 @@ Free design tools that run in your browser, at [oriz.in/design](https://oriz.in/
 - CSS effects: layered box shadow, border radius and blob shapes.
 - Brand and icons: brand kit (palette, fonts, tokens), favicon generator (ICO, PNG, manifest).
 
-Images and colors stay on your device. MIT licensed.
+Images and colors stay on your device. AGPL-3.0-or-later licensed.
 
 This repo is one app in the [oriz-apps](https://github.com/chirag127/oriz-apps) umbrella, at
 `apps/oriz-design/`. It builds on its own: kit packages are vendored in `vendor/`.

@@ -71,7 +71,7 @@ export function SiteShell({ children }: SiteShellProps) {
               { title: 'Privacy policy', href: '/privacy/' },
               { title: 'Oriz home', href: 'https://oriz.in/' },
               { title: 'AI and account settings', href: 'https://oriz.in/settings/' },
-              { title: 'Source code (MIT)', href: 'https://github.com/chirag127/oriz-design' },
+              { title: 'Source code (AGPL-3.0-or-later)', href: 'https://github.com/chirag127/oriz-design' },
             ],
           },
         ],

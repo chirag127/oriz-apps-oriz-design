@@ -15,7 +15,7 @@ generated:
   (workspace path `C:/ws/repos/own/public/oriz-apps/apps/oriz-design`). Before that it sat at
   `C:/ws/repos/own/public/oriz-design`.
 - Nothing in the build reads outside this folder. Kit tarballs are vendored in `vendor/`; new ones come from
-  `C:/ws/repos/own/public/oriz-kit/.tarballs/` (relative: `../../../oriz-kit/.tarballs/`).
+  `C:/ws/repos/own/public/oriz-kit/.tarballs/` (relative: `../../../oriz-misc/subs/oriz-kit/.tarballs/`).
 
 ## Routes
 

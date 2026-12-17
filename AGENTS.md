@@ -49,7 +49,7 @@ Run `pnpm build` before `pnpm check:budget` and `pnpm test:e2e`.
 - No ads on AI answer areas (`ads: false` on the brand kit tool).
 - Deploy only to `*.workers.dev`. Do not add `oriz.in` routes or DNS records here.
 - To update a kit package: copy the new tarball from `C:/ws/repos/own/public/oriz-kit/.tarballs/` (from this
-  folder: `../../../oriz-kit/.tarballs/`) into `vendor/`, update the `file:` path in `package.json`, then
+  folder: `../../../oriz-misc/subs/oriz-kit/.tarballs/`) into `vendor/`, update the `file:` path in `package.json`, then
   `pnpm install`.
 
 ## Knowledge

@@ -2,7 +2,7 @@
 okf_version: "0.3"
 title: Oriz Design knowledge
 description: Architecture, commands and decisions for the oriz-design site (design tools on oriz.in/design).
-license: "MIT"
+license: "AGPL-3.0-or-later"
 ---
 
 # Oriz Design knowledge
