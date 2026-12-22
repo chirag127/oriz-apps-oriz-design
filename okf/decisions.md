@@ -1,10 +1,9 @@
 ---
-type: Decision
-description: Framework, library and feature decisions for oriz-design, with the round 21 rules they follow.
+type: Policy
+title: "Decisions"
+description: "Framework, library and feature decisions for oriz-design, with the round 21 rules they follow."
 tags: [decisions, nextjs, color, ai]
-generated:
-  by: claude
-  at: 2026-12-11
+generated: { by: "omp/gemini-4-carbon", at: "2026-12-22T20:00:00Z" }
 ---
 
 # Decisions
