@@ -1,3 +1,4 @@
+import { wcagContrast } from 'culori';
 import { describe, expect, it } from 'vitest';
 import {
   colorScale,
@@ -54,16 +55,27 @@ describe('WCAG contrast', () => {
   it('computes the known black-white and gray ratios', () => {
     expect(contrastRatio('#000000', '#ffffff')).toBe(21);
     expect(contrastRatio('#ffffff', '#ffffff')).toBe(1);
-    expect(contrastRatio('#777777', '#ffffff')).toBe(4.48);
+    expect(contrastRatio('#777777', '#ffffff')).toBeCloseTo(4.48, 2);
     expect(contrastRatio('not-a-color', '#ffffff')).toBe(0);
   });
 
   it('grades AA and AAA thresholds', () => {
     const g = wcagGrade('#767676', '#ffffff');
-    expect(g.ratio).toBe(4.54);
+    expect(g.ratio).toBeCloseTo(4.54, 2);
     expect(g.aaNormal).toBe(true);
     expect(g.aaaNormal).toBe(false);
     expect(g.ui).toBe(true);
+  });
+
+  it('does not round a failing ratio into an AA pass or an unchanged fix', () => {
+    const fg = '#767776';
+    const bg = '#ffffff';
+    expect(wcagContrast(fg, bg)).toBeLessThan(4.5);
+    expect(wcagGrade(fg, bg).aaNormal).toBe(false);
+    expect(wcagGrade(fg, bg).aaaLarge).toBe(false);
+    const fix = fixContrast(fg, bg, 4.5);
+    expect(fix?.direction).toBe('darker');
+    expect(wcagContrast(fix?.hex ?? fg, bg)).toBeGreaterThanOrEqual(4.5);
   });
 
   it('picks readable text', () => {
@@ -152,6 +164,19 @@ describe('gradients', () => {
     expect(cssGradient(stops, { type: 'conic', angle: 45, space: 'oklab' })).toBe(
       'conic-gradient(from 45deg in oklab, #0000ff 0%, #ff0000 100%)',
     );
+  });
+
+  it('samples at the configured positions of uneven gradient stops', () => {
+    const uneven = [
+      { color: '#ffffff', pos: 100 },
+      { color: '#ff0000', pos: 20 },
+      { color: '#000000', pos: 0 },
+    ];
+    const result = gradientSamples(uneven, 6, 'srgb');
+    expect(result[0]).toBe('#000000');
+    expect(result[1]).toBe('#ff0000');
+    expect(result[3]).toBe('#ff8080');
+    expect(result[5]).toBe('#ffffff');
   });
 
   it('samples from first to last stop', () => {

@@ -23,7 +23,7 @@ export function DesignShell({ nav, footer, brandIcon, children }: DesignShellPro
       enabled={process.env.NEXT_PUBLIC_ADS_ENABLED}
       client={process.env.NEXT_PUBLIC_ADSENSE_CLIENT}
     >
-      <div className="oriz-shell">
+      <div className="oriz-shell min-w-0">
         <KitShell
           brand={{ name: 'Oriz Design', href: '/', icon: brandIcon }}
           nav={nav}
@@ -32,14 +32,14 @@ export function DesignShell({ nav, footer, brandIcon, children }: DesignShellPro
           footer={{
             ...footer,
             bottom: (
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <span>{footer.bottom}</span>
+              <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
+                <span className="min-w-0 break-words">{footer.bottom}</span>
                 <ConsentSettingsButton className="underline underline-offset-4 hover:text-foreground" />
               </div>
             ),
           }}
           search={false}
-          mainClassName="block"
+          mainClassName="block min-w-0"
         >
           {children}
         </KitShell>

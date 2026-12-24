@@ -28,6 +28,10 @@ describe('palette from words (no AI)', () => {
     ]);
   });
 
+  it('excludes pairs just below AA even when their displayed ratio rounds to 4.50', () => {
+    expect(accessiblePairs(['#767776', '#ffffff'])).toEqual([]);
+  });
+
   it('lists accessible pairs best first', () => {
     const pairs = accessiblePairs(['#000000', '#ffffff', '#777777']);
     expect(pairs[0]?.ratio).toBe(21);

@@ -24,10 +24,10 @@ export default function HomePage() {
           inLanguage: 'en-IN',
         })}
       />
-      <div className="space-y-10">
+      <div className="min-w-0 space-y-10 break-words">
         <header className="space-y-3">
-          <h1 className="text-3xl font-bold tracking-tight">Free design tools</h1>
-          <p className="max-w-3xl text-base text-muted-foreground">
+          <h1 className="text-balance text-3xl font-bold tracking-tight">Free design tools</h1>
+          <p className="max-w-3xl text-pretty text-lg leading-8 text-muted-foreground">
             Color, accessibility, typography, CSS and brand tools that run in your browser. Nothing is
             uploaded, there is no sign-up, and every tool works offline once the page has loaded.
           </p>
@@ -35,12 +35,16 @@ export default function HomePage() {
 
         {TOOL_GROUPS.map((group) => (
           <section key={group.id} className="space-y-4" aria-labelledby={`group-${group.id}`}>
-            <h2 id={`group-${group.id}`} className="text-xl font-semibold">
+            <h2 id={`group-${group.id}`} className="scroll-mt-6 text-balance text-xl font-semibold">
               {group.title}
             </h2>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {TOOLS.filter((t) => t.group === group.id).map((tool) => (
-                <Link key={tool.slug} href={toolHref(tool.slug)} className="group block rounded-xl">
+                <Link
+                  key={tool.slug}
+                  href={toolHref(tool.slug)}
+                  className="group block min-w-0 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                >
                   <Card className="h-full transition-colors group-hover:bg-muted/40">
                     <CardHeader>
                       <CardTitle className="group-hover:underline">{tool.name}</CardTitle>

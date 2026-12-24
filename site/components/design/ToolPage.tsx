@@ -56,11 +56,11 @@ export function ToolPage({ tool, children }: ToolPageProps) {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <div className="space-y-8">
+      <div className="min-w-0 space-y-8 break-words">
         <header className="space-y-3">
           <Breadcrumbs items={crumbs} />
-          <h1 className="text-3xl font-bold tracking-tight">{tool.name}</h1>
-          <p className="max-w-3xl text-base text-muted-foreground">{tool.intro}</p>
+          <h1 className="text-balance text-3xl font-bold tracking-tight">{tool.name}</h1>
+          <p className="max-w-3xl text-pretty text-lg leading-8 text-muted-foreground">{tool.intro}</p>
           <p className="text-xs text-muted-foreground">
             Runs in your browser. Your files and colors stay on your device.
           </p>
@@ -75,10 +75,12 @@ export function ToolPage({ tool, children }: ToolPageProps) {
         <Separator />
 
         <section className="space-y-4">
-          <h2 className="text-xl font-semibold">How to use {tool.name.toLowerCase()}</h2>
+          <h2 className="scroll-mt-6 text-balance text-xl font-semibold">
+            How to use {tool.name.toLowerCase()}
+          </h2>
           <ol className="grid gap-3 sm:grid-cols-3">
             {tool.steps.map((step, i) => (
-              <li key={step.name} className="rounded-lg border border-border bg-card p-4">
+              <li key={step.name} className="min-w-0 rounded-lg border border-border bg-card p-4">
                 <p className="text-xs font-medium text-muted-foreground">Step {i + 1}</p>
                 <p className="mt-1 font-medium">{step.name}</p>
                 <p className="mt-1 text-sm text-muted-foreground">{step.text}</p>
@@ -88,11 +90,13 @@ export function ToolPage({ tool, children }: ToolPageProps) {
         </section>
 
         <section className="space-y-4">
-          <h2 className="text-xl font-semibold">Common questions</h2>
+          <h2 className="scroll-mt-6 text-balance text-xl font-semibold">Common questions</h2>
           <div className="grid gap-3">
             {tool.faqs.map((faq) => (
               <details key={faq.question} className="rounded-lg border border-border bg-card p-4">
-                <summary className="cursor-pointer font-medium">{faq.question}</summary>
+                <summary className="cursor-pointer rounded-sm font-medium hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+                  {faq.question}
+                </summary>
                 <p className="mt-2 text-sm text-muted-foreground">{faq.answer}</p>
               </details>
             ))}
@@ -100,10 +104,14 @@ export function ToolPage({ tool, children }: ToolPageProps) {
         </section>
 
         <section className="space-y-4">
-          <h2 className="text-xl font-semibold">Related design tools</h2>
+          <h2 className="scroll-mt-6 text-balance text-xl font-semibold">Related design tools</h2>
           <div className="grid gap-4 sm:grid-cols-3">
             {related.map((item) => (
-              <Link key={item.slug} href={toolHref(item.slug)} className="group block">
+              <Link
+                key={item.slug}
+                href={toolHref(item.slug)}
+                className="group block min-w-0 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
                 <Card className="h-full transition-colors group-hover:bg-muted/40">
                   <CardHeader>
                     <CardTitle className="group-hover:underline">{item.name}</CardTitle>

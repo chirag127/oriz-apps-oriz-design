@@ -74,12 +74,12 @@ export function nearestNamedColor(input: string): string | null {
   return namedFinder(color, 1)[0] ?? null;
 }
 
-/** WCAG 2.x contrast ratio (1 to 21), rounded to 2 decimals. 0 when a color does not parse. */
+/** WCAG 2.x contrast ratio (1 to 21). Keep full precision for thresholds; round only for display. */
 export function contrastRatio(a: string, b: string): number {
   const ca = parseColor(a);
   const cb = parseColor(b);
   if (!ca || !cb) return 0;
-  return round(wcagContrast(ca, cb), 2);
+  return wcagContrast(ca, cb);
 }
 
 export interface WcagGrade {
@@ -256,7 +256,7 @@ export function gradientSamples(
   const sorted = [...valid].sort((a, b) => a.pos - b.pos);
   const mode = space === 'srgb' ? 'rgb' : space;
   const mix = interpolate(
-    sorted.map((s) => s.color),
+    sorted.map((s): [string, number] => [s.color, s.pos / 100]),
     mode,
   );
   return samples(Math.max(2, steps)).map((t) => toHex(mix(t)));
