@@ -7,6 +7,5 @@ license: "MIT"
 
 # Oriz Design knowledge
 
-- [Architecture](architecture.md): repo location (oriz-apps umbrella), routes, base path, build output, shell
-  and the tool registry.
-- [Decisions](decisions.md): framework, libraries, no-AI defaults, migration from oriz-color and oriz-palette-ai.
+* [Architecture](architecture.md) - How oriz-design is built and served as the /design folder on oriz.in from one static Next.js export.
+* [Decisions](decisions.md) - Framework, library and feature decisions for oriz-design, with the round 21 rules they follow.
