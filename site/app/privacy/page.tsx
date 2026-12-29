@@ -46,10 +46,8 @@ export default function PrivacyPage() {
       <section className="space-y-2">
         <h2 className="text-xl font-semibold">Analytics and ads</h2>
         <p>
-          We count visits with Cloudflare Web Analytics, which sets no cookies. Other analytics load only if
-          you accept them in the privacy choices banner. Ads, when shown, appear below the tools and never in
-          AI answer areas. You can change your choice at any time with the Privacy choices button in the
-          footer.
+          Analytics and advertising are inactive on Oriz Design. This site does not load analytics or ad
+          scripts, and there is no analytics or advertising consent banner or footer preference control.
         </p>
       </section>
 

@@ -1,11 +1,11 @@
 'use client';
 
+import { Badge } from '@chirag127/oriz-ui/badge';
+import { Card, CardContent, CardHeader, CardTitle } from '@chirag127/oriz-ui/card';
+import { Input } from '@chirag127/oriz-ui/input';
+import { Label } from '@chirag127/oriz-ui/label';
 import { useState } from 'react';
 import { HexColorPicker } from 'react-colorful';
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import {
   type ColorModel,
   contrastRatio,

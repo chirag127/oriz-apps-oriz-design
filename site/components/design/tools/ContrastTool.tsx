@@ -1,12 +1,12 @@
 'use client';
 
+import { Badge } from '@chirag127/oriz-ui/badge';
+import { Button } from '@chirag127/oriz-ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@chirag127/oriz-ui/card';
+import { Label } from '@chirag127/oriz-ui/label';
+import { NativeSelect } from '@chirag127/oriz-ui/native-select';
 import { ArrowLeftRightIcon, Wand2Icon } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Label } from '@/components/ui/label';
-import { NativeSelect } from '@/components/ui/native-select';
 import { fixContrast, normalizeHex, wcagGrade } from '@/lib/color/core';
 import { ColorField, CopyButton } from '../shared';
 
@@ -104,7 +104,16 @@ export function ContrastTool() {
                   <span>
                     {item.label} <span className="text-xs text-muted-foreground">({item.requirement})</span>
                   </span>
-                  <Badge variant={item.pass ? 'success' : 'destructive'}>{item.pass ? 'Pass' : 'Fail'}</Badge>
+                  <Badge
+                    variant={item.pass ? 'secondary' : 'destructive'}
+                    className={
+                      item.pass
+                        ? 'bg-emerald-600/15 text-emerald-800 border-emerald-600/25 dark:text-emerald-300 dark:bg-emerald-500/20'
+                        : undefined
+                    }
+                  >
+                    {item.pass ? 'Pass' : 'Fail'}
+                  </Badge>
                 </div>
               ))}
             </div>

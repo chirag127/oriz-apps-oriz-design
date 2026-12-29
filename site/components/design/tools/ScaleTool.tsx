@@ -1,11 +1,11 @@
 'use client';
 
+import { Badge } from '@chirag127/oriz-ui/badge';
+import { Button } from '@chirag127/oriz-ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@chirag127/oriz-ui/card';
+import { Input } from '@chirag127/oriz-ui/input';
+import { Label } from '@chirag127/oriz-ui/label';
 import { useMemo, useState } from 'react';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { colorScale, contrastRatio, normalizeHex, readableText } from '@/lib/color/core';
 import { CodeBlock, ColorField, CopyButton } from '../shared';
 
@@ -107,11 +107,25 @@ export function ScaleTool() {
                     <td className="py-2 pr-3 font-mono">{s.hex}</td>
                     <td className="py-2 pr-3">
                       <span className="mr-1.5 font-mono">{white.toFixed(2)}:1</span>
-                      {white >= 4.5 && <Badge variant="success">{white >= 7 ? 'AAA' : 'AA'}</Badge>}
+                      {white >= 4.5 && (
+                        <Badge
+                          variant="secondary"
+                          className="bg-emerald-600/15 text-emerald-800 border-emerald-600/25 dark:text-emerald-300 dark:bg-emerald-500/20"
+                        >
+                          {white >= 7 ? 'AAA' : 'AA'}
+                        </Badge>
+                      )}
                     </td>
                     <td className="py-2 pr-3">
                       <span className="mr-1.5 font-mono">{black.toFixed(2)}:1</span>
-                      {black >= 4.5 && <Badge variant="success">{black >= 7 ? 'AAA' : 'AA'}</Badge>}
+                      {black >= 4.5 && (
+                        <Badge
+                          variant="secondary"
+                          className="bg-emerald-600/15 text-emerald-800 border-emerald-600/25 dark:text-emerald-300 dark:bg-emerald-500/20"
+                        >
+                          {black >= 7 ? 'AAA' : 'AA'}
+                        </Badge>
+                      )}
                     </td>
                     <td className="py-2 text-right">
                       <CopyButton text={s.hex} label="Copy" />

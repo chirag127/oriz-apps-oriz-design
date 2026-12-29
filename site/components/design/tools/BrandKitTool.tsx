@@ -1,21 +1,21 @@
 'use client';
 
+import { AI_THIRD_PARTY_NOTICE } from '@chirag127/oriz-ai';
 import {
   AiAssist,
   createAiSettingsStore,
   createSettingsClient,
   privacyFor,
   useAiSettings,
-} from '@chirag127/ai-settings';
-import { AI_THIRD_PARTY_NOTICE } from '@chirag127/oz-ai';
+} from '@chirag127/oriz-ai-settings';
+import { Badge } from '@chirag127/oriz-ui/badge';
+import { Button } from '@chirag127/oriz-ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@chirag127/oriz-ui/card';
+import { Input } from '@chirag127/oriz-ui/input';
+import { Label } from '@chirag127/oriz-ui/label';
+import { NativeSelect } from '@chirag127/oriz-ui/native-select';
+import { Textarea } from '@chirag127/oriz-ui/textarea';
 import { useEffect, useMemo, useState } from 'react';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { NativeSelect } from '@/components/ui/native-select';
-import { Textarea } from '@/components/ui/textarea';
 import { normalizeHex, readableText } from '@/lib/color/core';
 import { accessiblePairs, extractHexColors, paletteFromWords } from '@/lib/color/words';
 import { FONT_PAIRS, type FontPair } from '@/lib/fonts';

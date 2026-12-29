@@ -1,12 +1,12 @@
 'use client';
 
+import { Alert } from '@chirag127/oriz-ui/alert';
+import { Button } from '@chirag127/oriz-ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@chirag127/oriz-ui/card';
+import { Input } from '@chirag127/oriz-ui/input';
+import { Label } from '@chirag127/oriz-ui/label';
 import { SparklesIcon } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Alert } from '@/components/ui/alert';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { normalizeHex, readableText } from '@/lib/color/core';
 import { simulateHex, simulatePixels, VISION_TYPES, type VisionType } from '@/lib/color/vision';
 import { fileToImageData, ImageDrop } from '../shared';

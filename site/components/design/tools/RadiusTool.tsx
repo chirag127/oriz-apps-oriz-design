@@ -1,10 +1,10 @@
 'use client';
 
+import { Button } from '@chirag127/oriz-ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@chirag127/oriz-ui/card';
+import { Label } from '@chirag127/oriz-ui/label';
+import { NativeSelect } from '@chirag127/oriz-ui/native-select';
 import { useMemo, useState } from 'react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Label } from '@/components/ui/label';
-import { NativeSelect } from '@/components/ui/native-select';
 import { Slider } from '@/components/ui/slider';
 import { blobRadiusCss, type Corners, type RadiusUnit, radiusCss } from '@/lib/css-tools';
 import { CodeBlock } from '../shared';

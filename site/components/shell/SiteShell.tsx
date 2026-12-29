@@ -1,6 +1,6 @@
 // Server component: builds the grouped sidebar nav from lib/tools.ts at build time so tool copy never ships
-// to every page. Header, sidebar, drawer and footer come from @chirag127/layout (nothing is sticky).
-import type { NavGroup, SiteNav } from '@chirag127/layout';
+// to every page. Header, sidebar, drawer and footer come from @chirag127/oriz-layout (nothing is sticky).
+import type { NavGroup, SiteNav } from '@chirag127/oriz-layout';
 import type { ReactNode } from 'react';
 import { TOOL_GROUPS, TOOLS, toolHref } from '@/lib/tools';
 import { DesignShell } from './DesignShell';

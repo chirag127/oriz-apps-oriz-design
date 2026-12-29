@@ -1,10 +1,10 @@
 'use client';
 
+import { Button } from '@chirag127/oriz-ui/button';
+import { Input } from '@chirag127/oriz-ui/input';
+import { Label } from '@chirag127/oriz-ui/label';
 import { CheckIcon, CopyIcon, UploadIcon } from 'lucide-react';
 import { type ReactNode, useCallback, useEffect, useId, useState } from 'react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { normalizeHex, readableText } from '@/lib/color/core';
 import { cn } from '@/lib/utils';
 import { DEFAULT_DROP_HINT, DROP_ZONE_CLASS, type ImageDropProps } from './image-drop-zone-shared';

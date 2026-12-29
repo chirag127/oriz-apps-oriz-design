@@ -1,8 +1,8 @@
-import { AdSlot } from '@chirag127/ads';
-import { JsonLd, webSiteJsonLd } from '@chirag127/seo';
+import { AdSlot } from '@chirag127/oriz-ads';
+import { JsonLd, webSiteJsonLd } from '@chirag127/oriz-seo';
+import { Card, CardDescription, CardHeader, CardTitle } from '@chirag127/oriz-ui/card';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { appUrl, pageMetadata } from '@/lib/site';
 import { TOOL_GROUPS, TOOLS, toolHref } from '@/lib/tools';
 

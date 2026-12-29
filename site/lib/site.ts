@@ -1,5 +1,5 @@
-// Site constants and SEO helpers built on @chirag127/seo. Server-only use (pages and layouts).
-import { buildMetadata, type SiteConfig } from '@chirag127/seo';
+// Site constants and SEO helpers built on @chirag127/oriz-seo. Server-only use (pages and layouts).
+import { buildMetadata, type SiteConfig } from '@chirag127/oriz-seo';
 import type { Metadata } from 'next';
 
 /** Must match next.config.mjs basePath and wrangler.jsonc assets.base_path. */

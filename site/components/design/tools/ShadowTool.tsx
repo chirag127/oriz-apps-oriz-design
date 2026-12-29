@@ -1,10 +1,10 @@
 'use client';
 
+import { Button } from '@chirag127/oriz-ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@chirag127/oriz-ui/card';
+import { Label } from '@chirag127/oriz-ui/label';
 import { PlusIcon, SparklesIcon, Trash2Icon } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
 import { type ShadowLayer, shadowCss, smoothShadow } from '@/lib/css-tools';
 import { CodeBlock, ColorField } from '../shared';

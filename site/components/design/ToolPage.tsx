@@ -1,18 +1,18 @@
 // Server component wrapper for every design tool page: breadcrumbs, JSON-LD (WebApplication, HowTo, FAQPage,
 // BreadcrumbList), the interactive tool, how-to steps, FAQs, related tools, and optional AdSlot.
-import { AdSlot } from '@chirag127/ads';
+import { AdSlot } from '@chirag127/oriz-ads';
 import {
   breadcrumbListJsonLd,
   faqPageJsonLd,
   howToJsonLd,
   JsonLd,
   webApplicationJsonLd,
-} from '@chirag127/seo';
+} from '@chirag127/oriz-seo';
+import { Card, CardDescription, CardHeader, CardTitle } from '@chirag127/oriz-ui/card';
+import { Separator } from '@chirag127/oriz-ui/separator';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Breadcrumbs } from '@/components/shell/Breadcrumbs';
-import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
 import { appUrl, ORIGIN } from '@/lib/site';
 import { relatedTools, type Tool, toolHref } from '@/lib/tools';
 
