@@ -61,6 +61,64 @@ test('smoke: dark theme passes axe on the contrast tool', async ({ page }) => {
   await expectNoSeriousViolations(page);
 });
 
+for (const viewport of [{ name: 'desktop', width: 1440, height: 900 }, { name: 'mobile', width: 390, height: 844 }]) {
+  test(`theme choices and contrast action on ${viewport.name}`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto(`${BASE}/contrast/`);
+    await page.evaluate(() => localStorage.removeItem('theme'));
+    await page.reload();
+    await expect(page.locator('html')).not.toHaveClass(/dark/);
+    expect(await page.evaluate(() => localStorage.getItem('theme'))).toBeNull();
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(247, 245, 240)');
+    await page.screenshot({ path: testInfo.outputPath(`${viewport.name}-light.png`), fullPage: true });
+    await page.evaluate(() => localStorage.setItem('theme', 'invalid'));
+    await page.reload();
+    await expect(page.locator('html')).not.toHaveClass(/dark/);
+    expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('invalid');
+
+    await page.locator('summary[aria-label="Theme"]').click();
+    await page.getByRole('button', { name: 'Dark', exact: true }).click();
+    await expect.poll(() => page.evaluate(() => localStorage.getItem('theme'))).toBe('dark');
+    await page.reload();
+    await expect(page.locator('html')).toHaveClass(/dark/);
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(17, 24, 32)');
+    await page.screenshot({ path: testInfo.outputPath(`${viewport.name}-dark.png`), fullPage: true });
+    await page.getByLabel('Text color', { exact: true }).fill('#94a3b8');
+    await page.getByLabel('Background color', { exact: true }).fill('#ffffff');
+    await page.getByRole('button', { name: 'Use fix' }).click();
+    await expect.poll(async () => Number.parseFloat((await page.getByTestId('contrast-ratio').textContent()) ?? '0')).toBeGreaterThanOrEqual(4.5);
+
+    await page.locator('summary[aria-label="Theme"]').click();
+    await page.getByRole('button', { name: 'System', exact: true }).click();
+    await expect.poll(() => page.evaluate(() => localStorage.getItem('theme'))).toBe('system');
+    await page.reload();
+    await expect(page.locator('html')).toHaveClass(/dark/);
+    await page.emulateMedia({ colorScheme: 'light' });
+    await expect(page.locator('html')).not.toHaveClass(/dark/);
+    expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('system');
+
+    await page.locator('summary[aria-label="Theme"]').click();
+    await page.getByRole('button', { name: 'Light', exact: true }).click();
+    await expect.poll(() => page.evaluate(() => localStorage.getItem('theme'))).toBe('light');
+    await page.reload();
+    await expect(page.locator('html')).not.toHaveClass(/dark/);
+    await page.getByLabel('Text color', { exact: true }).fill('#94a3b8');
+    await page.getByLabel('Background color', { exact: true }).fill('#ffffff');
+    await page.getByRole('button', { name: 'Use fix' }).click();
+    await expect.poll(async () => Number.parseFloat((await page.getByTestId('contrast-ratio').textContent()) ?? '0')).toBeGreaterThanOrEqual(4.5);
+  });
+}
+
+test('privacy page links to the shipped software notices', async ({ page }) => {
+  await page.goto(`${BASE}/privacy/`);
+  const link = page.getByRole('link', { name: 'Third-party software notices' });
+  await expect(link).toHaveAttribute('href', `${BASE}/THIRD_PARTY_NOTICES.txt`);
+  const response = await page.request.get(`${BASE}/THIRD_PARTY_NOTICES.txt`);
+  expect(response.status()).toBe(200);
+  expect(await response.text()).toContain('Oriz Design: third-party software notices');
+});
+
 test('smoke: unknown route renders the 404 page', async ({ page }) => {
   const response = await page.goto(`${BASE}/does-not-exist/`);
   expect(response?.status()).toBe(404);

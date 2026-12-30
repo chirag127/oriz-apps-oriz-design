@@ -2,6 +2,7 @@
 const nextConfig = {
   basePath: '/design',
   output: 'export',
+  distDir: process.env.ORIZ_DESIGN_EXPORT_DIR ?? '.next',
   trailingSlash: true,
   images: {
     unoptimized: true,

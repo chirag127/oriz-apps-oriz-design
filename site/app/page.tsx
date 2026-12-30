@@ -28,8 +28,8 @@ export default function HomePage() {
         <header className="space-y-3">
           <h1 className="text-balance text-3xl font-bold tracking-tight">Free design tools</h1>
           <p className="max-w-3xl text-pretty text-lg leading-8 text-muted-foreground">
-            Color, accessibility, typography, CSS and brand tools that run in your browser. Nothing is
-            uploaded, there is no sign-up, and every tool works offline once the page has loaded.
+            Color, accessibility, typography, CSS and brand tools that run in your browser. Files stay on your
+            device. Optional AI and font previews connect to outside services only when you choose to use them.
           </p>
         </header>
 

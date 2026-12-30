@@ -1,5 +1,5 @@
-import { createAiSettingsStore, SETTINGS_KEY } from '@chirag127/oriz-ai-settings';
-import { describe, expect, it } from 'vitest';
+import { createAiSettingsStore, createSettingsClient, privacyFor, SETTINGS_KEY } from '@chirag127/oriz-ai-settings';
+import { describe, expect, it, vi } from 'vitest';
 
 function storedSettings(order: string[]) {
   const values = new Map<string, string>([
@@ -46,6 +46,29 @@ describe('AI settings schema-2 adoption', () => {
     expect(JSON.parse(store.exportJson({ includeKeys: true })).settings.keys).toEqual(settings.keys);
     expect(JSON.parse(store.storage!.getItem('oz-ai:settings')!).schema).toBe(3);
   });
+
+  it.each(['no-log', 'local'] as const)(
+    'does not send a brand brief to remote providers at the %s privacy level',
+    async (level) => {
+      const store = createAiSettingsStore({ storage: null });
+      store.update({
+        featurePrivacy: { 'design-brand-palette': level },
+        enabled: { ollama: true },
+        ollamaUrl: 'https://remote.example.invalid',
+        models: { ollama: 'test' },
+      });
+      const fetch = vi.fn<typeof globalThis.fetch>();
+      const client = createSettingsClient(store, { fetch, storage: null, defaultRetries: 0 });
+      try {
+        const privacy = privacyFor(store.get(), 'design-brand-palette');
+        await expect(client.chat({ messages: [{ role: 'user', content: 'synthetic brand brief' }], privacy }).text)
+          .rejects.toThrow();
+        expect(fetch).not.toHaveBeenCalled();
+      } finally {
+        client.dispose();
+      }
+    },
+  );
 
   it('keeps free providers before device, keys and opt-in groups when a free provider was first', () => {
     const settings = storedSettings(['pollinations', 'groq', 'ollama', 'g4f', 'llm7']).get();

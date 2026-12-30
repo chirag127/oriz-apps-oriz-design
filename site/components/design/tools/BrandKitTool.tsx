@@ -23,10 +23,7 @@ import { CodeBlock } from '../shared';
 
 const ROLES = ['Primary', 'Secondary', 'Accent', 'Surface', 'Ink'] as const;
 
-/**
- * The only AI feature in this app. A brand brief is not personal data, so there is no privacy floor: the user's
- * per-feature choice on oriz.in/settings/ decides, and the default chain (gpt4free first) answers.
- */
+/** The optional AI feature follows the user's per-feature privacy choice in Oriz AI settings. */
 export const BRAND_PALETTE_FEATURE = {
   id: 'design-brand-palette',
   label: 'Brand kit palette ideas',

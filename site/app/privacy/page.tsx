@@ -16,7 +16,7 @@ export default function PrivacyPage() {
         items={[{ title: 'Oriz', href: `${ORIGIN}/` }, { title: 'Design', href: '/' }, { title: 'Privacy' }]}
       />
       <h1 className="text-3xl font-bold tracking-tight">Privacy policy</h1>
-      <p className="text-muted-foreground">Last updated: 11 December 2026.</p>
+      <p className="text-muted-foreground">Last updated: 30 December 2026.</p>
 
       <section className="space-y-2">
         <h2 className="text-xl font-semibold">Your files stay on your device</h2>
@@ -37,9 +37,10 @@ export default function PrivacyPage() {
       <section className="space-y-2">
         <h2 className="text-xl font-semibold">Optional AI assist</h2>
         <p>
-          The brand kit page has an optional AI assist button. When you press it and agree once, only the
-          short description you typed is sent to the AI service chosen in your Oriz AI settings. Some of those
-          services may store or read prompts, so do not enter private data. Everything else works without AI.
+          The brand kit page has an optional AI assist button. After you agree to AI use, your description and
+          a palette instruction are sent to eligible providers according to your Oriz AI settings, or to an
+          on-device model. A provider may be tried after another fails. Some services may store or read prompts,
+          so do not enter private data. The offline palette works without AI.
         </p>
       </section>
 
@@ -48,6 +49,13 @@ export default function PrivacyPage() {
         <p>
           Analytics and advertising are inactive on Oriz Design. This site does not load analytics or ad
           scripts, and there is no analytics or advertising consent banner or footer preference control.
+        </p>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-xl font-semibold">Software notices</h2>
+        <p>
+          <a className="underline" href="/design/THIRD_PARTY_NOTICES.txt">Third-party software notices</a>
         </p>
       </section>
 

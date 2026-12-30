@@ -458,7 +458,7 @@ export const TOOLS: readonly Tool[] = [
       {
         question: 'Where does the AI assist send my text?',
         answer:
-          'Only the description you typed goes to the AI service chosen in your Oriz AI settings, after you agree once. Suggested colors are checked for contrast in your browser.',
+          'After you agree to AI use, the description and a palette instruction go to eligible providers according to your Oriz AI settings, or to an on-device model. Some services may store or read prompts; do not enter private data. Suggested colors are checked in your browser.',
       },
       {
         question: 'Can I trademark these colors or fonts?',

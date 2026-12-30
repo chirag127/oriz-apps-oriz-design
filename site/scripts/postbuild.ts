@@ -6,7 +6,7 @@
 import { existsSync, readdirSync, readFileSync, renameSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-const out = resolve(process.cwd(), 'out');
+const out = resolve(process.cwd(), process.env.ORIZ_DESIGN_EXPORT_DIR ?? 'out');
 const MAX_FILES = 19_000;
 
 if (!existsSync(out)) {

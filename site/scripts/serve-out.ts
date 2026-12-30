@@ -5,7 +5,7 @@ import { createServer } from 'node:http';
 import { extname, join, normalize, resolve } from 'node:path';
 
 const BASE = '/design';
-const root = resolve(process.cwd(), process.argv[2] ?? 'out');
+const root = resolve(process.cwd(), process.argv[2] ?? process.env.ORIZ_DESIGN_EXPORT_DIR ?? 'out');
 const port = Number(process.env.PORT ?? 4323);
 
 const TYPES: Record<string, string> = {
